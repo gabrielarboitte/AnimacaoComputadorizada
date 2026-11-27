@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://ds7g6qtj1xl4r"]
+
+[ext_resource type="AudioStream" uid="uid://ddyba77xlqivr" path="res://Attack of the Killer Queen 4.mp3" id="1_noarx"]
+[ext_resource type="Script" uid="uid://cybw2st68wehi" path="res://node_3d.gd" id="1_r3fl7"]
+[ext_resource type="PackedScene" uid="uid://1cueodcfbnor" path="res://pexe4.tscn" id="4_r3fl7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r3fl7"]
+sky_top_color = Color(0.434053, 0.5058233, 0.6521263, 1)
+sky_horizon_color = Color(0.6959947, 0.5842636, 0.6918575, 1)
+ground_bottom_color = Color(4.5242905e-06, 0.48088676, 0.6905364, 1)
+ground_horizon_color = Color(0.6769724, 0.61224276, 0.8383498, 1)
+
+[sub_resource type="Sky" id="Sky_a0tk4"]
+sky_material = SubResource("ProceduralSkyMaterial_r3fl7")
+
+[sub_resource type="Environment" id="Environment_s1fef"]
+background_mode = 2
+background_energy_multiplier = 1.1
+sky = SubResource("Sky_a0tk4")
+ambient_light_source = 3
+ambient_light_color = Color(0.37587008, 0.47873425, 1, 1)
+ambient_light_energy = 1.5
+
+[node name="Node3D" type="Node3D" unique_id=1444685028 node_paths=PackedStringArray("fish_5", "audio_stream_player")]
+script = ExtResource("1_r3fl7")
+fish_5 = NodePath("fish5")
+audio_stream_player = NodePath("AudioStreamPlayer")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1868244114]
+stream = ExtResource("1_noarx")
+
+[node name="fish5" parent="." unique_id=792081748 instance=ExtResource("4_r3fl7")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1140477113]
+transform = Transform3D(0.7480376, -0.06360861, 0.6606011, 0, 0.9953962, 0.09584569, -0.6636564, -0.07169618, 0.74459374, 4.1160326, 1.5847929, 4.8741474)
+fov = 59.690598
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=676908715]
+transform = Transform3D(1, 0, 0, 0, 0.6819987, 0.73135334, 0, -0.73135334, 0.6819987, 0, 4.574436, 4.7645288)
+light_color = Color(1, 0.63484615, 0.6294562, 1)
+
+[node name="CheckButton" type="CheckButton" parent="." unique_id=744752519]
+anchors_preset = -1
+anchor_right = 0.046000004
+anchor_bottom = 0.049000002
+offset_left = 31.0
+offset_top = 77.0
+offset_right = 98.007996
+offset_bottom = 79.248
+scale = Vector2(1.5, 1.5)
+theme_override_font_sizes/font_size = 18
+text = "tocando"
+metadata/_edit_use_anchors_ = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1829962744]
+environment = SubResource("Environment_s1fef")
+
+[connection signal="toggled" from="CheckButton" to="." method="_on_check_button_toggled"]
