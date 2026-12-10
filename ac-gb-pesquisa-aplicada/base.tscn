@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://ci1vutrpgabjn" path="res://lowpolychar.tscn" id="1_rpg24"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qsuaf"]
+sky_top_color = Color(0.68610764, 0.31060055, 0.3793676, 1)
+sky_horizon_color = Color(0.40874672, 0.4164453, 0.43185574, 1)
 ground_bottom_color = Color(0, 0.19883293, 0.24136543, 1)
 ground_energy_multiplier = 1.1
 
@@ -15,7 +17,7 @@ background_energy_multiplier = 2.23
 sky = SubResource("Sky_khhxn")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s1fef"]
-albedo_color = Color(0.36356246, 0.20552525, 0, 1)
+albedo_color = Color(0.23820376, 0.2603492, 0.1622496, 1)
 
 [node name="Base" type="Node3D" unique_id=1543418338]
 
@@ -31,3 +33,28 @@ material = SubResource("StandardMaterial3D_s1fef")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1538498431]
 transform = Transform3D(1, 0, 0, 0, 0.71688783, 0.6971885, 0, -0.6971885, 0.71688783, 0, 4.1604753, 7.6003423)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1685242720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12.987662)
+use_collision = true
+size = Vector3(25, 2, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1550683363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -13.012338)
+use_collision = true
+size = Vector3(25, 2, 1)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=707289490]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13, 0.5, -0.012337685)
+use_collision = true
+size = Vector3(27, 2, 1)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1433769403]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -13, 0.5, -0.012337685)
+use_collision = true
+size = Vector3(27, 2, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1271867145]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "WASD - movimento, E - emote de dança, espaço/clique esquerdo: socos"
