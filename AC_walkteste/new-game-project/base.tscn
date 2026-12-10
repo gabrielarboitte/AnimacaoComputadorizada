@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c4tkvckfoic26"]
+
+[ext_resource type="PackedScene" uid="uid://cbdql1gkmyowo" path="res://animation_lowpolycharbase_pronta_9_final33.tscn" id="1_rpg24"]
+
+[node name="Node3D" type="Node3D" unique_id=786105395]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=511467746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(14, 1, 16)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1864724190]
+transform = Transform3D(0.43000644, 0.80798656, -0.40280527, -0.4263114, 0.5750056, 0.6983031, 0.7958348, -0.12855439, 0.59171, 0, 4.3469677, -4.9621077)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1558898858]
+transform = Transform3D(0.8528982, -0.16601756, 0.49497762, 0, 0.94809264, 0.31799424, -0.52207726, -0.27121672, 0.8086265, 1.8283496, 2.1077442, 2.9226418)
+fov = 37.129215
+
+[node name="animation_lowpolycharbasePronta9Final" parent="." unique_id=972257366 instance=ExtResource("1_rpg24")]

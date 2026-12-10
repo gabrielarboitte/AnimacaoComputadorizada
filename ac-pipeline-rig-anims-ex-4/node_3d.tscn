@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://b5vopg1spgfo7"]
+
+[ext_resource type="PackedScene" uid="uid://ctk7542ilhn1l" path="res://animation_lowpolychar.tscn" id="1_a202f"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s1fef"]
+albedo_color = Color(0.36055952, 0.38850892, 0.17512372, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wb4oo"]
+ground_bottom_color = Color(0.43167353, 0.5008163, 0.7871119, 1)
+ground_horizon_color = Color(0.7309566, 0.7376197, 0.7509407, 1)
+
+[sub_resource type="Sky" id="Sky_qsuaf"]
+sky_material = SubResource("ProceduralSkyMaterial_wb4oo")
+
+[sub_resource type="Environment" id="Environment_khhxn"]
+background_mode = 2
+sky = SubResource("Sky_qsuaf")
+
+[node name="Node3D" type="Node3D" unique_id=905288316]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=279954118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1748657, -0.25, -3.411377)
+size = Vector3(40.644775, 0.5, 19.404053)
+material = SubResource("StandardMaterial3D_s1fef")
+
+[node name="animation_lowpolychar" parent="." unique_id=1084090935 instance=ExtResource("1_a202f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0012159348, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=240865427]
+transform = Transform3D(0.80125284, 0.15439774, -0.57806164, 0, 0.9661317, 0.25804958, 0.5983259, -0.20676295, 0.77411574, -1.1285028, 1.4344544, 1.9833753)
+fov = 71.75368
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=673885912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12281513, 0.7488134, 0.46379447)
+light_color = Color(0.82919216, 0.58956593, 0, 1)
+light_energy = 4.302
+light_indirect_energy = 4.222
+light_specular = 1.285
+light_bake_mode = 1
+omni_range = 11.752033
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2107036533]
+transform = Transform3D(0.9558095, -0.18928131, 0.2249463, 0, 0.76515776, 0.6438428, -0.29398683, -0.6153911, 0.73134506, 1.6260335, 3.4309711, 4.1992116)
+light_energy = 2.651
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=173955756]
+environment = SubResource("Environment_khhxn")
+
+[node name="Label" type="Label" parent="." unique_id=1065014122]
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 332.0
+offset_bottom = 212.0
+theme_override_colors/font_color = Color(0.9999998, 0.80057967, 0.07556116, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "Teclas para trocar animações:
+1- Idle (ociosa)
+2- Walk (andando)
+3- Dance (passos de dança)
+4- Punch (socos, toca uma vez e 
+entra em guarda)"

@@ -1,10 +1,4 @@
 [gd_resource type="AudioBusLayout" format=3 uid="uid://bvvrw43wllel8"]
 
-[sub_resource type="AudioEffectSpectrumAnalyzer" id="AudioEffectSpectrumAnalyzer_j3pel"]
-resource_name = "SpectrumAnalyzer"
-
 [resource]
 bus/0/volume_db = -0.13049698
-bus/0/send = &"New Bus"
-bus/0/effect/0/effect = SubResource("AudioEffectSpectrumAnalyzer_j3pel")
-bus/0/effect/0/enabled = true
