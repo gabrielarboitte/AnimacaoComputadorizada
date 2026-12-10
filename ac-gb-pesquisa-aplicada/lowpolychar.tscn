@@ -7086,10 +7086,14 @@ _data = {
 &"socos": SubResource("Animation_ln102")
 }
 
-[node name="lowpolychar" type="Node3D" unique_id=2020701265]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_s1fef"]
+radius = 0.25195313
+
+[node name="lowpolychar" type="CharacterBody3D" unique_id=873418689]
 script = ExtResource("1_qrx7t")
 
 [node name="rig" type="Node3D" parent="." unique_id=1358711571]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 metadata/extras = {
 "rig_ui": {
 "name": "rig_ui.py",
@@ -8950,3 +8954,18 @@ metadata/extras = {
 libraries/ = SubResource("AnimationLibrary_rd7te")
 autoplay = &"rigIdleT"
 blend_times = [&"dance", &"rigIdleT", 0.5, &"dance", &"rigMain", 0.5, &"dance", &"socos", 0.5, &"rigIdleT", &"dance", 0.5, &"rigIdleT", &"rigMain", 0.5, &"rigIdleT", &"socos", 0.5, &"rigMain", &"dance", 0.5, &"rigMain", &"rigIdleT", 0.5, &"rigMain", &"socos", 0.5, &"socos", &"dance", 0.5, &"socos", &"rigIdleT", 0.5, &"socos", &"rigMain", 0.5, &"socos", &"socos", 0.5]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=992545748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_s1fef")
+debug_color = Color(0.8142855, 0.0002142781, 0.72863847, 0.41960785)
+
+[node name="CamOrigin" type="Node3D" parent="." unique_id=1294591338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8764185, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CamOrigin" unique_id=1212433770]
+spring_length = 2.0
+margin = 0.5
+
+[node name="Camera3D" type="Camera3D" parent="CamOrigin/SpringArm3D" unique_id=1728719410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)

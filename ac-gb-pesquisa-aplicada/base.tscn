@@ -27,9 +27,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 size = Vector3(25, 0.5, 25)
 material = SubResource("StandardMaterial3D_s1fef")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1657990267]
-transform = Transform3D(0.93646735, 0.2098651, -0.28104377, 7.031164e-09, 0.80125415, 0.59832424, 0.35075486, -0.5603111, 0.7503483, -1.4173619, 3.081871, 2.9837146)
-
 [node name="lowpolychar" parent="." unique_id=2020701265 instance=ExtResource("1_rpg24")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1538498431]
